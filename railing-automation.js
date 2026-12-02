@@ -163,6 +163,23 @@
       });
     }
 
+    const clearance=Number(auto.expansionPostClearance??profile.rules?.expansionPostClearance??0);
+    const clearanceOperator=auto.clearanceOperator||profile.rules?.expansionPostClearanceOperator||'>=';
+    const ruleChecks=[];
+    expansions.forEach((station,index)=>{
+      const leftBays=sections.filter(section=>section.region===index+1).flatMap(section=>section.bays);
+      const rightBays=sections.filter(section=>section.region===index+2).flatMap(section=>section.bays);
+      const leftDistance=leftBays.length?leftBays[leftBays.length-1]:0;
+      const rightDistance=rightBays.length?rightBays[0]:0;
+      const passes=value=>clearanceOperator==='>'?value>clearance+EPS:value>=clearance-EPS;
+      const leftPass=passes(leftDistance),rightPass=passes(rightDistance);
+      ruleChecks.push({
+        type:'expansion-post-clearance',station,leftDistance,rightDistance,required:clearance,
+        operator:clearanceOperator,pass:leftPass&&rightPass,
+        message:'EJ at '+formatInches(station)+'″: nearest posts '+formatInches(leftDistance)+'″ left / '+formatInches(rightDistance)+'″ right; required '+clearanceOperator+' '+formatInches(clearance)+'″.'
+      });
+    });
+
     let notation=auto.wrapStart?'(':'';
     if(startOffset){
       notation+=formatInches(startOffset);
@@ -181,12 +198,14 @@
     const parsed=parseNotation(notation);
     const maxBay=Math.max(...sections.flatMap(s=>s.bays));
     const minBay=Math.min(...sections.flatMap(s=>s.bays));
-    const valid=Math.abs(parsed.totalInches-totalInches)<=inc+EPS &&
+    const geometryValid=Math.abs(parsed.totalInches-totalInches)<=inc+EPS &&
       (!profile.maxBay||maxBay<=profile.maxBay+EPS) &&
       (!profile.minBay||minBay>=profile.minBay-EPS) &&
       sections.every(s=>!Number.isFinite(maxSpan)||s.interiorLength<=maxSpan+EPS);
+    const valid=geometryValid&&ruleChecks.every(check=>check.pass);
 
-    if(!valid)warnings.push('Layout did not pass one or more profile checks.');
+    for(const check of ruleChecks)if(!check.pass)warnings.push(check.message);
+    if(!geometryValid)warnings.push('Layout did not pass one or more profile geometry checks.');
 
     return{
       schemaVersion:'1.0',
@@ -204,6 +223,9 @@
       minBay:roundTo(minBay,inc),
       valid,
       warnings,
+      ruleChecks,
+      appliedRules:profile.rules||{},
+      source:profile.source||null,
       notationLegend:{'(':'start hoop',')':'end hoop','•':'post','//':'splice','||':'expansion joint'}
     };
   }
