@@ -1,5 +1,5 @@
-const CACHE='atlas-forge-v18-beta';
-const SHELL=['./','./index.html','./auth.js','./trade-modules.js?v=18','./railing-automation.js?v=18','./railing-materials.js','./athena-module.js','./app.js?v=18','./manifest.webmanifest','./atlas-forge-logo.webp','./atlas-monogram.webp','./icon-192.webp','./icon-512.webp'];
+const CACHE='atlas-forge-v18-1-beta';
+const SHELL=['./','./index.html','./auth.js','./trade-modules.js?v=18','./railing-automation.js?v=18','./railing-materials.js','./athena-module.js','./app.js?v=18.1','./manifest.webmanifest','./atlas-forge-logo.webp','./atlas-monogram.webp','./icon-192.webp','./icon-512.webp'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});await Promise.all(windows.map(client=>client.navigate(client.url).catch(()=>null)))})()));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const request=event.request.mode==='navigate'?new Request(event.request,{cache:'no-store'}):event.request;event.respondWith(fetch(request).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response}).catch(()=>caches.match(event.request).then(hit=>hit||caches.match('./index.html'))))});
