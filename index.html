@@ -87,7 +87,7 @@
       <div class="totals"><h2>Length by type</h2><div class="type-lengths" id="typeLengthTotals"><div class="pack-note">Measure a length to begin.</div></div><div class="total-row grand"><span>Grand total</span><strong id="totalLength">0 LF</strong></div><div class="total-row"><span>Total area</span><strong id="totalArea">0 SF</strong></div><div class="total-row"><span>Total count</span><strong id="totalCount">0</strong></div></div>
     </aside>
   </main>
-  <footer class="status"><span class="dot"></span><span>Local workspace</span><span class="pill" id="appVersion">v18.1 beta</span><span class="hint" id="hint">Open a plan, then calibrate its scale.</span><span id="coords">x — &nbsp; y —</span></footer>
+  <footer class="status"><span class="dot"></span><span>Local workspace</span><span class="pill" id="appVersion">v18.2 beta</span><span class="hint" id="hint">Open a plan, then calibrate its scale.</span><span id="coords">x — &nbsp; y —</span></footer>
 </div>
 
 <section class="auth-screen" id="authScreen">
@@ -128,7 +128,7 @@
 <div class="modal-back" id="feedbackModal"><form class="modal" id="feedbackForm"><h3>Beta feedback</h3><p>Tell us what broke or what would make Atlas Forge more useful. Include the drawing type and steps when reporting a bug.</p><label class="form-label">Feedback type<select class="field" id="feedbackType"><option value="bug">Report a bug</option><option value="idea">Suggest an idea</option></select></label><label class="form-label" style="margin-top:10px">Short title<input class="field" id="feedbackTitle" maxlength="120" minlength="3" required placeholder="Example: count labels overlap"></label><label class="form-label" style="margin-top:10px">Details<textarea class="field" id="feedbackDetails" minlength="10" maxlength="5000" rows="6" required placeholder="What were you doing, what happened, and what did you expect?"></textarea></label><div class="feedback-status" id="feedbackStatus" role="status"></div><div class="modal-actions"><button class="btn" id="cancelFeedbackBtn" type="button">Cancel</button><button class="btn primary" id="submitFeedbackBtn" type="submit">Send feedback</button></div></form></div>
 <div class="toast" id="toast"></div>
 
-<script src="./trade-modules.js?v=18"></script><script src="./railing-automation.js?v=18"></script><script src="./railing-materials.js"></script><script src="./athena-module.js"></script><script type="module" src="./auth.js"></script><script type="module" src="./app.js?v=18.1"></script><script type="text/plain">
+<script src="./trade-modules.js?v=18"></script><script src="./railing-automation.js?v=18"></script><script src="./railing-materials.js"></script><script src="./athena-module.js"></script><script type="module" src="./auth.js"></script><script type="module" src="./app.js?v=18.2"></script><script type="text/plain">
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
   const canvas=$('#planCanvas'), ctx=canvas.getContext('2d'), svg=$('#overlay'), sheet=$('#sheet'), empty=$('#emptyState');
   const state={tool:'select',pdf:null,page:1,pages:1,file:'',zoom:1,scale:null,calPts:[],draft:[],drawing:false,items:[],strokes:[],image:null,multiId:null,docs:[],activeDoc:-1};
